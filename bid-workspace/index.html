@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bid workspace · Witold Dubus</title>
+<meta name="description" content="How I build donor bids and grant applications: screening, logframe, budget checks and final QA, shown on a fictional sample call.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%23234e8c%22/%3E%3Ctext x=%2250%22 y=%2264%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EWD%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#1a1c1e;--muted:#6b6d70;--line:#e4e2dd;--accent:#1f3a5f;--tag:#ecebe7;--ok:#4a5e45;--warn:#7a5f3a;--bad:#8a4a40}
+@media (prefers-color-scheme:dark){:root{--bg:#101113;--card:#18191c;--fg:#ecebe8;--muted:#9c9ea3;--line:#2c2d31;--accent:#9db4d3;--tag:#232428;--ok:#a7b8a0;--warn:#cdb48e;--bad:#d2a197}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 56px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--accent)}
+h1{font-size:24px;font-weight:600;margin:20px 0 4px}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:36px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{background:var(--tag);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--muted);counter-increment:s}
+.steps b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
+.steps b::before{content:counter(s) ". ";color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow-x:auto}
+.card h3{font-size:15px;font-weight:600;margin:0 0 2px}
+.card .src{color:var(--muted);font-size:13px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;border-top:none}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600;background:var(--tag)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.verdict{font-size:15px;margin:0 0 10px}
+pre{margin:0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;color:var(--fg)}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+.rules{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.rules li{margin-bottom:4px}.rules b{color:var(--fg)}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Back to links</a>
+  <h1>Bid workspace</h1>
+  <p class="lead">My setup for donor bids and grant applications: an AI-assisted workspace that reads the call, builds the logframe and budget in the donor's own templates, and checks every figure before anything is submitted.</p>
+  <ul class="tags"><li>Claude Code</li><li>EU and foundation calls</li><li>Templates and checklists</li><li>Python checks</li></ul>
+
+  <h2>How a bid moves</h2>
+  <ol class="steps">
+    <li><b>Screen</b>Read the call and decide GO, GO IF or NO-GO against eligibility gates and the scoring grid.</li>
+    <li><b>Set up</b>One folder per bid, a compliance matrix with every requirement traced to its clause.</li>
+    <li><b>Logframe</b>Built backwards from impact; every outcome tested against ten checks.</li>
+    <li><b>Narrative</b>Problem, theory of change, method, risks and sustainability, inside the word limits.</li>
+    <li><b>Budget</b>The donor's own form, every cost line evidenced, totals recomputed by script.</li>
+    <li><b>QA</b>Narrative, logframe and budget tell one story; no placeholders reach the donor.</li>
+  </ol>
+
+  <h2>Sample, on a fictional call</h2>
+  <div class="card">
+    <h3>Screening</h3>
+    <p class="src">Example Foundation · "Digital skills for rural youth" · 12 months · ceiling €40,000 (fictional)</p>
+    <p class="verdict"><span class="pill warn">GO IF</span> a local partner with a registered youth programme joins as co-applicant.</p>
+    <table>
+      <tr><th>Gate</th><th>Requirement</th><th>Status</th><th>Fix</th></tr>
+      <tr><td>Applicant type</td><td>Non-profit registered 2+ years</td><td class="ok">Pass</td><td>Registration extract</td></tr>
+      <tr><td>Track record</td><td>One youth project in the last 3 years</td><td class="warn">Fixable</td><td>Partner brings it</td></tr>
+      <tr><td>Co-financing</td><td>10% minimum</td><td class="ok">Pass</td><td>In-kind venue costs, documented</td></tr>
+      <tr><td>Geography</td><td>Rural municipalities only</td><td class="bad">Ask donor</td><td>Question drafted before the clarification deadline</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Logframe excerpt</h3>
+    <p class="src">Outcomes name who changes, how much, from what baseline, by when</p>
+    <table>
+      <tr><th>Level</th><th>Statement</th><th>Indicator</th><th>Baseline → target</th></tr>
+      <tr><td>Outcome 1</td><td>By month 12, 60 of the 120 trained young people use a new digital skill in work, study or a local business</td><td>Share applying a skill, 3 months after training</td><td>0 → 50%</td></tr>
+      <tr><td>Output 1.1</td><td>120 young people complete a 6-week course in 4 municipalities</td><td>Completions, by gender</td><td>0 → 120</td></tr>
+      <tr><td>Rejected</td><td><s>"Raise awareness of digital opportunities"</s></td><td colspan="2">An activity, not a change: no who, how much or by when</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Budget check</h3>
+    <p class="src">Run before a budget is called done; the narrative's figures are tied to the workbook</p>
+<pre>$ check_budget.py budget.xlsx --expect "Total eligible costs=39850"
+  sheets: Budget, Staff, Activities
+  SUM() recomputed: 42 · mismatches: 1
+  ✗ Activities!F18  SUM(F4:F17)=12,400  cached 12,150
+  ✗ hard-typed 3,200 in a column of formulas (Staff!E9)
+  ✓ Total eligible costs = 39,850
+  result: FIX (2 issues)</pre>
+  </div>
+
+  <h2>House rules</h2>
+  <ul class="rules">
+    <li><b>Outcomes are not outputs.</b> "200 trained" is an output; what they then do differently is the outcome.</li>
+    <li><b>Arithmetic is checked, never assumed.</b> Totals, days and rates match across budget, workplan and text.</li>
+    <li><b>Every cost line has evidence.</b> A quote, an invoice or a published rate, or it comes out.</li>
+    <li><b>Dates are computed, never recalled.</b> Weekdays and days left come from a script.</li>
+    <li><b>Honesty wins bids.</b> No invented capacity, references or co-financing.</li>
+  </ul>
+
+  <p class="note">The call, figures and results on this page are invented to show the method. Real bids stay private.</p>
+</main>
+</body>
+</html>
