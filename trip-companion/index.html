@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trip companion app · Witold Dubus</title>
+<meta name="description" content="A private, offline trip companion web app for iPhone and iPad. Screens shown blurred.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%23234e8c%22/%3E%3Ctext x=%2250%22 y=%2264%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EWD%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#1a1c1e;--muted:#6b6d70;--line:#e4e2dd;--accent:#1f3a5f;--tag:#ecebe7}
+@media (prefers-color-scheme:dark){:root{--bg:#101113;--card:#18191c;--fg:#ecebe8;--muted:#9c9ea3;--line:#2c2d31;--accent:#9db4d3;--tag:#232428}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 56px}
+.back{color:var(--muted);text-decoration:none;font-size:14px}
+.back:hover{color:var(--accent)}
+h1{font-size:24px;font-weight:600;margin:20px 0 4px}
+.lead{color:var(--muted);margin:0 0 6px;max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 24px;padding:0;list-style:none}
+.tags li{background:var(--tag);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.shots figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+@media (max-width:640px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
+  .shots figure{flex:0 0 62%;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Back to links</a>
+  <h1>Trip companion app</h1>
+  <p class="lead">An offline web app for the phone that carries a whole trip: today's plan, stays, map, phrasebook and packing list, with notes shared between two phones.</p>
+  <ul class="tags">
+    <li>Single HTML file</li><li>Works offline</li><li>Installs to the Home Screen</li><li>Private, one per trip</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="today.webp" width="390" height="844" alt="Today screen, blurred" loading="lazy"><figcaption>Today</figcaption></figure>
+    <figure><img src="language.webp" width="390" height="844" alt="Phrasebook screen, blurred" loading="lazy"><figcaption>Phrasebook</figcaption></figure>
+    <figure><img src="map.webp" width="390" height="844" alt="Map screen, blurred" loading="lazy"><figcaption>Map</figcaption></figure>
+    <figure><img src="packing.webp" width="390" height="844" alt="Packing list screen, blurred" loading="lazy"><figcaption>Packing</figcaption></figure>
+  </div>
+  <p class="note">Screens are blurred because the app holds a real trip. It is not public.</p>
+</main>
+</body>
+</html>
