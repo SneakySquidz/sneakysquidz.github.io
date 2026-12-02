@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trip companion app · Witold Dubus</title>
-<meta name="description" content="A private, offline trip companion web app for iPhone and iPad. Screens shown blurred.">
+<meta name="description" content="A private, offline trip companion web app for iPhone and iPad: sections, phrasebook and features.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22%23234e8c%22/%3E%3Ctext x=%2250%22 y=%2264%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22%3EWD%3C/text%3E%3C/svg%3E">
 <style>
@@ -25,6 +25,11 @@ h1{font-size:24px;font-weight:600;margin:20px 0 4px}
 .shots img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:var(--card)}
 .shots figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
 .note{color:var(--muted);font-size:13px;margin-top:20px}
+h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:32px 0 10px}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.feat li{color:var(--muted);font-size:14px;line-height:1.45}
+.feat b{display:block;color:var(--fg);font-weight:600;font-size:15px}
+@media (max-width:640px){.feat{grid-template-columns:1fr}}
 @media (max-width:640px){
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}
   .shots figure{flex:0 0 62%;scroll-snap-align:center}
@@ -40,12 +45,22 @@ h1{font-size:24px;font-weight:600;margin:20px 0 4px}
     <li>Single HTML file</li><li>Works offline</li><li>Installs to the Home Screen</li><li>Private, one per trip</li>
   </ul>
   <div class="shots">
-    <figure><img src="today.webp" width="390" height="844" alt="Today screen, blurred" loading="lazy"><figcaption>Today</figcaption></figure>
-    <figure><img src="language.webp" width="390" height="844" alt="Phrasebook screen, blurred" loading="lazy"><figcaption>Phrasebook</figcaption></figure>
-    <figure><img src="map.webp" width="390" height="844" alt="Map screen, blurred" loading="lazy"><figcaption>Map</figcaption></figure>
-    <figure><img src="packing.webp" width="390" height="844" alt="Packing list screen, blurred" loading="lazy"><figcaption>Packing</figcaption></figure>
+    <figure><img src="features.webp" width="390" height="844" alt="The app's section menu" loading="lazy"><figcaption>Sections</figcaption></figure>
+    <figure><img src="language.webp" width="390" height="844" alt="Phrasebook screen with Thai phrases" loading="lazy"><figcaption>Phrasebook</figcaption></figure>
+    <figure><img src="today.webp" width="390" height="844" alt="Today screen, blurred" loading="lazy"><figcaption>Today (blurred)</figcaption></figure>
+    <figure><img src="map.webp" width="390" height="844" alt="Map screen, blurred" loading="lazy"><figcaption>Map (blurred)</figcaption></figure>
   </div>
-  <p class="note">Screens are blurred because the app holds a real trip. It is not public.</p>
+  <h2>What's inside</h2>
+  <ul class="feat">
+    <li><b>Today</b> what's next: where you sleep, the next train or flight, deadlines counting down</li>
+    <li><b>Plan and stays</b> day by day, with map buttons for Google Maps and OsmAnd</li>
+    <li><b>Show the driver</b> addresses in the local script, shown large</li>
+    <li><b>Phrasebook</b> tap a line to show it full screen; ordering, shopping, basics</li>
+    <li><b>Shared notes and money</b> synced between two phones, working offline</li>
+    <li><b>Papers and safety</b> entry forms, deadlines, emergency numbers, travel advice</li>
+    <li><b>Background</b> history and customs, podcasts, packing list with ticks</li>
+  </ul>
+  <p class="note">Screens with plans and places are blurred because the app holds a real trip. It is not public.</p>
 </main>
 </body>
 </html>
